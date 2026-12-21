@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mijote · Courses</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mijote">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1d5a34">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+html,body{margin:0;height:100%;background:#1d5a34;font:17px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
+.ask{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;color:#fff;text-align:center}
+.ask div{max-width:26em}.ask img{width:84px;height:84px;border-radius:20px}
+.ask input{width:100%;box-sizing:border-box;font:inherit;padding:14px;border-radius:12px;border:0;margin:14px 0 10px}
+.ask button{font:inherit;font-weight:700;padding:12px 22px;border-radius:12px;border:0;background:#f5c442;color:#1b1b1b}
+</style>
+</head>
+<body>
+<iframe id="f" title="Mijote · Courses" allow="camera; clipboard-write"></iframe>
+<div class="ask" id="ask"><div>
+ <img src="icon-180.png" alt="">
+ <h1>Mijote · Courses</h1>
+ <p>Dans Mijote, ouvre Liste de courses › Envoyer / exporter › Liste sur le téléphone, puis copie le lien et colle-le ici.</p>
+ <form id="fm"><input id="lien" type="url" placeholder="Collez le lien de liaison" aria-label="Lien de liaison" required><button>Ouvrir ma liste</button></form>
+</div></div>
+<script>
+// The list id and key travel after the # : the browser never sends it to a server, and it is never written in this repository.
+const RELAIS = 'https://script.google.com/macros/s/AKfycbyJ8-Dl31lWDeVZ_MfbEs87gYocSWUyskz5qmZ2p4R0zaB1ZBEJwMszfqzYL0jghDA/exec';
+const K = 'mijote.lien';
+function open_(h){ document.getElementById('ask').style.display='none'; const f=document.getElementById('f'); f.style.display='block'; f.src = RELAIS + h; }
+let h = location.hash;
+try{ if(h.length > 1) localStorage.setItem(K, h); else h = localStorage.getItem(K) || ''; }catch(e){}
+if(h.length > 1) open_(h);
+else { document.getElementById('f').style.display='none'; document.getElementById('ask').style.display='flex'; }
+document.getElementById('fm').onsubmit = e => { e.preventDefault(); const v=document.getElementById('lien').value.trim(), i=v.indexOf('#'); if(i<0){ alert('Ce lien ne contient pas de liste (il manque la partie après #).'); return; }
+  const nh=v.slice(i); try{ localStorage.setItem(K, nh); }catch(err){} history.replaceState(null,'',location.pathname+nh); open_(nh); };
+window.addEventListener('hashchange', () => { if(location.hash.length>1){ try{ localStorage.setItem(K, location.hash); }catch(e){} open_(location.hash); } });
+</script>
+</body>
+</html>
